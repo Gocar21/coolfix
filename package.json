@@ -1,0 +1,6 @@
+{
+  "name": "coolfix",
+  "private": true,
+  "description": "CoolFix: technician app and customer portal. The PHP API runs on the vercel-php runtime, which needs Node 22.",
+  "engines": { "node": "22.x" }
+}

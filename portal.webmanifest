@@ -1,0 +1,17 @@
+{
+  "id": "./portal.html",
+  "name": "Book a repair",
+  "short_name": "Book repair",
+  "description": "Book aircon, refrigerator and water pump service, follow your visit and see your bills.",
+  "start_url": "./portal.html",
+  "scope": "./portal",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EDF2F8",
+  "theme_color": "#0E2747",
+  "icons": [
+    { "src": "img/portal-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/portal-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/portal-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

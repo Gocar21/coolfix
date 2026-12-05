@@ -1,0 +1,31 @@
+DirectoryIndex index.html
+Options -Indexes
+
+<Files "config.php">
+  Require all denied
+</Files>
+
+# Never serve hidden files such as .env.local (Vercel tokens) or .vercel/
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.vercel(/|$)
+
+# Settings and deployment files for Vercel are not pages
+<FilesMatch "\.(ini|md|json)$">
+  Require all denied
+</FilesMatch>
+
+AddType application/manifest+json .webmanifest
+
+# Always check for updated app files (they are small and served from this PC)
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "same-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+</IfModule>
